@@ -164,6 +164,31 @@ TENxXenium <- function(
 #' @importFrom S4Vectors setValidity2
 setValidity2("TENxXenium", .validTENxXenium)
 
+# show TENxXenium method --------------------------------------------------
+
+.show_file_slot <- function(label, x) {
+    cat(label, ": ", class(x), " ", basename(path(x)), "\n", sep = "")
+}
+
+#' @describeIn TENxXenium-class Display the sample identifier, spatial
+#'   coordinate names, and the class and file name of each component. Data are
+#'   not read in.
+#'
+#' @param object A `TENxXenium` object
+#'
+#' @importFrom methods show
+#'
+#' @exportMethod show
+setMethod("show", "TENxXenium", function(object) {
+    cat("class:", class(object), "\n")
+    cat("sampleId:", object@sampleId, "\n")
+    .show_file_slot("resources", object@resources)
+    .show_file_slot("boundaries", object@boundaries)
+    .show_file_slot("colData", object@colData)
+    .show_file_slot("metadata", object@metadata)
+    cat("coordNames:", object@coordNames, "\n")
+})
+
 # import TENxXenium method ------------------------------------------------
 
 #' @describeIn TENxXenium-class Import Xenium Analyzer data

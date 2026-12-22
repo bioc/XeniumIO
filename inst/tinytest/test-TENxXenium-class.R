@@ -57,3 +57,18 @@ expect_true(
         cellsnames %in% colDataNames
     )
 )
+
+txout <- capture.output(
+    show(TENxXenium(xeniumOut = outfold, sample_id = "sampleA"))
+)
+
+expect_true(any(grepl("class: TENxXenium", txout, fixed = TRUE)))
+expect_true(any(grepl("sampleId: sampleA", txout, fixed = TRUE)))
+expect_true(
+    any(grepl("TENxFileList cell_feature_matrix.tar.gz", txout, fixed = TRUE))
+)
+expect_true(any(grepl("XeniumFile experiment.xenium", txout, fixed = TRUE)))
+
+expect_stdout(
+    show(new("TENxXenium")), pattern = "class: TENxXenium"
+)

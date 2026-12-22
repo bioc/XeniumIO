@@ -5,6 +5,7 @@
 \alias{TENxXenium-class}
 \alias{.TENxXenium}
 \alias{TENxXenium}
+\alias{show,TENxXenium-method}
 \alias{import,TENxXenium,ANY,ANY-method}
 \title{A class to represent Xenium output data}
 \usage{
@@ -17,6 +18,8 @@ TENxXenium(
   spatialCoordsNames = c("x_centroid", "y_centroid"),
   ...
 )
+
+\S4method{show}{TENxXenium}(object)
 
 \S4method{import}{TENxXenium,ANY,ANY}(con, format, text, ...)
 }
@@ -40,6 +43,8 @@ names of the columns in the spatial data containing the spatial coordinates.}
 
 \item{...}{In the constructor, additional arguments passed to
 \link[TENxIO:TENxFileList-class]{TENxFileList}; otherwise, not used.}
+
+\item{object}{A \code{TENxXenium} object}
 
 \item{con}{The connection from which data is loaded or to which data is
 saved. If this is a \code{character} vector, it is assumed to be a file name and
@@ -69,6 +74,10 @@ to set a \code{mainExpName} in the output object.
 }
 \section{Functions}{
 \itemize{
+\item \code{show(TENxXenium)}: Display the sample identifier, spatial
+coordinate names, and the class and file name of each component. Data are
+not read in.
+
 \item \code{import(con = TENxXenium, format = ANY, text = ANY)}: Import Xenium Analyzer data
 
 }}
