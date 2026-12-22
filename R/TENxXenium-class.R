@@ -167,11 +167,11 @@ setValidity2("TENxXenium", .validTENxXenium)
 # show TENxXenium method --------------------------------------------------
 
 .show_file_slot <- function(label, x) {
-    cat(label, ": ", class(x), " ", basename(path(x)), "\n", sep = "")
+    cat(label, ": ", class(x), " ", path(x), "\n", sep = "")
 }
 
 #' @describeIn TENxXenium-class Display the sample identifier, spatial
-#'   coordinate names, and the class and file name of each component. Data are
+#'   coordinate names, and the class and file path of each component. Data are
 #'   not read in.
 #'
 #' @param object A `TENxXenium` object
@@ -180,7 +180,7 @@ setValidity2("TENxXenium", .validTENxXenium)
 #'
 #' @exportMethod show
 setMethod("show", "TENxXenium", function(object) {
-    cat("class:", class(object), "\n")
+    cat(class(object), "object\n")
     cat("sampleId:", object@sampleId, "\n")
     .show_file_slot("resources", object@resources)
     .show_file_slot("boundaries", object@boundaries)

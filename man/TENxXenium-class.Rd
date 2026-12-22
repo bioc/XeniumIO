@@ -75,7 +75,7 @@ to set a \code{mainExpName} in the output object.
 \section{Functions}{
 \itemize{
 \item \code{show(TENxXenium)}: Display the sample identifier, spatial
-coordinate names, and the class and file name of each component. Data are
+coordinate names, and the class and file path of each component. Data are
 not read in.
 
 \item \code{import(con = TENxXenium, format = ANY, text = ANY)}: Import Xenium Analyzer data

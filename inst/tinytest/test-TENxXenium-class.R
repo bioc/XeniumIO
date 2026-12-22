@@ -62,13 +62,31 @@ txout <- capture.output(
     show(TENxXenium(xeniumOut = outfold, sample_id = "sampleA"))
 )
 
-expect_true(any(grepl("class: TENxXenium", txout, fixed = TRUE)))
+expect_true(any(grepl("TENxXenium object", txout, fixed = TRUE)))
 expect_true(any(grepl("sampleId: sampleA", txout, fixed = TRUE)))
 expect_true(
-    any(grepl("TENxFileList cell_feature_matrix.tar.gz", txout, fixed = TRUE))
+    paste(
+        "resources: TENxFileList",
+        file.path(outfold, "cell_feature_matrix.tar.gz")
+    ) %in% txout
 )
-expect_true(any(grepl("XeniumFile experiment.xenium", txout, fixed = TRUE)))
+expect_true(
+    paste(
+        "boundaries: TENxSpatialParquet",
+        file.path(outfold, "cell_boundaries.parquet")
+    ) %in% txout
+)
+expect_true(
+    paste(
+        "colData: TENxSpatialParquet", file.path(outfold, "cells.parquet")
+    ) %in% txout
+)
+expect_true(
+    paste(
+        "metadata: XeniumFile", file.path(outfold, "experiment.xenium")
+    ) %in% txout
+)
 
 expect_stdout(
-    show(new("TENxXenium")), pattern = "class: TENxXenium"
+    show(new("TENxXenium")), pattern = "TENxXenium object"
 )
